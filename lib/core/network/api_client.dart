@@ -42,4 +42,27 @@ class ApiClient {
       body: body != null ? jsonEncode(body) : null,
     );
   }
+
+  Future<http.Response> put(String endpoint, {Object? body, String? token}) {
+    return _client.put(
+      _buildUri(endpoint),
+      headers: _buildHeaders(token: token),
+      body: body != null ? jsonEncode(body) : null,
+    );
+  }
+
+  Future<http.Response> patch(String endpoint, {Object? body, String? token}) {
+    return _client.patch(
+      _buildUri(endpoint),
+      headers: _buildHeaders(token: token),
+      body: body != null ? jsonEncode(body) : null,
+    );
+  }
+
+  Future<http.Response> delete(String endpoint, {String? token}) {
+    return _client.delete(
+      _buildUri(endpoint),
+      headers: _buildHeaders(token: token),
+    );
+  }
 }

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-
-// import 'package:google_fonts/google_fonts.dart'; // Opcional si usas Google Fonts
+import 'package:google_fonts/google_fonts.dart';
 
 /// Colores estáticos de la marca Isabel
 class IsabelColors {
@@ -103,16 +102,14 @@ extension ThemeContextExtension on BuildContext {
 class AppTheme {
   AppTheme._();
 
-  static const String _fontFamily = 'Nunito';
-
   static ThemeData get lightTheme {
     const ext = AppColorsExtension.light;
+    final baseTheme = ThemeData.light(useMaterial3: true);
 
-    return ThemeData(
-      useMaterial3: true,
+    return baseTheme.copyWith(
       brightness: Brightness.light,
-      fontFamily: _fontFamily,
-      // textTheme: GoogleFonts.nunitoTextTheme(), // Descomentar si usas google_fonts
+      textTheme: GoogleFonts.nunitoTextTheme(baseTheme.textTheme)
+          .apply(bodyColor: ext.appText, displayColor: ext.appText),
       scaffoldBackgroundColor: ext.appBg,
       dividerColor: ext.appBorder,
       colorScheme: ColorScheme.light(
@@ -164,12 +161,12 @@ class AppTheme {
 
   static ThemeData get darkTheme {
     const ext = AppColorsExtension.dark;
+    final baseTheme = ThemeData.dark(useMaterial3: true);
 
-    return ThemeData(
-      useMaterial3: true,
+    return baseTheme.copyWith(
       brightness: Brightness.dark,
-      fontFamily: _fontFamily,
-      // textTheme: GoogleFonts.nunitoTextTheme(ThemeData.dark().textTheme),
+      textTheme: GoogleFonts.nunitoTextTheme(baseTheme.textTheme)
+          .apply(bodyColor: ext.appText, displayColor: ext.appText),
       scaffoldBackgroundColor: ext.appBg,
       dividerColor: ext.appBorder,
       colorScheme: ColorScheme.dark(

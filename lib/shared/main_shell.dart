@@ -4,6 +4,7 @@ import 'package:flutter_api/features/clients/client_screen.dart';
 import 'package:flutter_api/features/suppliers/suppliers_screen.dart';
 import 'package:flutter_api/features/suppliers_category/suppliers_category_screen.dart';
 import 'package:flutter_api/features/users/users_screen.dart';
+import 'package:flutter_api/shared/app_theme.dart';
 
 class MainShell extends StatefulWidget {
   const MainShell({super.key});
@@ -36,6 +37,7 @@ class _MainShellState extends State<MainShell> {
         type: BottomNavigationBarType.fixed,
         currentIndex: _selectedIndex,
         onTap: onTap,
+        backgroundColor: context.colors.appSurfaceAlt,
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.receipt_long),

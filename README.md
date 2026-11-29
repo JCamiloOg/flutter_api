@@ -96,7 +96,7 @@ lib/
 
    - **En dispositivo físico** (reemplaza `<IP_LOCAL>` por la IP de tu PC en la red Wi-Fi):
      ```bash
-     flutter run --dart-define=API_URL=http://<IP_LOCAL>:3000/api
+     flutter run --dart-define=API_URL=http://<IP_LOCAL flutter run --dart-define=API_URL=http://localhost:3000/api
      ```
 
 ---

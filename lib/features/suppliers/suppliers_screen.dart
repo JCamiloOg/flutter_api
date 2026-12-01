@@ -457,7 +457,9 @@ class _SuppliersScreenState extends State<SuppliersScreen> {
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(color: c.appBorder),
                   ),
-                  child: ListTile(
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: ListTile(
                     onTap: () => _abrirDetalle(p),
                     contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
                     leading: Container(
@@ -527,6 +529,7 @@ class _SuppliersScreenState extends State<SuppliersScreen> {
                           ],
                         ),
                       ],
+                    ),
                     ),
                   ),
                 );
